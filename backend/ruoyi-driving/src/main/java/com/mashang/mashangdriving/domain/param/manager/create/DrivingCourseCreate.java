@@ -1,0 +1,23 @@
+package com.mashang.mashangdriving.domain.param.manager.create;
+
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+/**
+ * 驾驶课程创建请求
+ */
+@Data
+public class DrivingCourseCreate {
+
+    @ApiModelProperty(value = "课程名称", required = true, example = "科目一理论基础")
+    private String courseName;
+
+    @ApiModelProperty(value = "总学时", required = true, example = "40")
+    private String allHours;
+
+    @ApiModelProperty(value = "课程类型", required = true, example = "0")
+    private String type;
+
+    @ApiModelProperty(value = "课程状态", required = true, example = "0")
+    private String status;
+}

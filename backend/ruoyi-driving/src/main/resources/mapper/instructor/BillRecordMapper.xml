@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mashang.mashangdriving.mapper.manager.BillRecordMapper">
+
+    <select id="selectLastMonthTotalIncome" resultType="double">
+        SELECT
+            COALESCE(SUM(c.amount), 0)
+        FROM driving_bill_record b
+                 LEFT JOIN driving_pay p ON b.pay_id = p.pay_id
+        LEFT JOIN driving_charge_ltem c
+        ON p.charge_ltem_id = c.charge_ltem_id
+        WHERE p.create_time <![CDATA[ >= ]]> #{startTime}
+          AND p.create_time <![CDATA[ < ]]> #{endTime}
+        <!-- WHERE b.create_time >= '2024-12-01 00:00:00'
+       AND b.create_time <  '2025-01-01 00:00:00'
+       COALESCE：防止没数据返回 null-->
+    </select>
+
+    <select id="selectOnMonthTotalIncome" resultType="double">
+        SELECT
+            COALESCE(SUM(c.amount), 0)
+        FROM driving_bill_record b
+                 LEFT JOIN driving_pay p ON b.pay_id = p.pay_id
+                 LEFT JOIN driving_charge_ltem c
+                           ON p.charge_ltem_id = c.charge_ltem_id
+    </select>
+
+    <select id="paymentRecord" resultType="double">
+        SELECT
+            SUM(item.amount) AS total_amount
+        FROM driving_pay AS pay
+                 LEFT JOIN driving_charge_ltem AS item
+                           ON item.charge_ltem_id = pay.charge_ltem_id
+        WHERE pay.user_id = #{userId}
+          AND pay.`status` = '0';
+    </select>
+
+    <select id="paymentCount" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM driving_pay AS pay
+                 LEFT JOIN driving_charge_ltem AS item
+                           ON item.charge_ltem_id = pay.charge_ltem_id
+        WHERE pay.user_id = #{userId}
+          AND pay.`status` = '0';
+    </select>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</mapper>

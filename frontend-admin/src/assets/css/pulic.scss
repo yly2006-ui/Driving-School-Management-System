@@ -1,0 +1,37 @@
+
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: white;
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgb(0, 0, 0, 0.15);
+    }
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 10px;
+    .el-pagination.is-background .btn-next,
+    .el-pagination.is-background .btn-prev,
+    .el-pagination.is-background .el-pager li {
+        border-radius: 6px !important;
+    }
+    li.active {
+        background: #667eea !important;
+        color: white;
+    }
+}
+#filter-select {
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
